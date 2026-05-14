@@ -1,0 +1,44 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider             = "prisma-client-py"
+  recursive_type_depth = 5
+}
+
+model User {
+  id              Int      @id @default(autoincrement())
+  username        String   @unique
+  organization    String   @default("Ministry")
+  sector          String   @default("Government")
+  role            String   @default("admin")
+  email           String   @unique
+  hashed_password String
+  is_admin        Boolean  @default(true)
+  is_active       Boolean  @default(true)
+  created_at      DateTime @default(now())
+
+  @@map("users")
+}
+
+model DatasetMetadata {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  source_org  String   @default("General")
+  sector      String   @default("Government")
+  status      String   @default("pending")
+  rejection_message String?
+  uploader_id Int?
+  table_name  String
+  is_public   Boolean  @default(true)
+  geom_type   String?  @default("Polygon")
+  schema_info String?
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  @@map("dataset_metadata")
+}

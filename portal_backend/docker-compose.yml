@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: .
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      # Use host.docker.internal to connect to a PostgreSQL instance on the host machine
+      DATABASE_URL: postgresql://postgres:0000@host.docker.internal:5432/dataportal
+      SECRET_KEY: supersecretkeyforjwt
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

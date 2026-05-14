@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+*.sqlite3
+*.db
+*.log
+*.pot
+*.pyc
+
+# Node
+node_modules/
+pnpm-lock.yaml
+yarn.lock
+package-lock.json
+.DS_Store
+/dist
+/build
+
+# Environment
+.env
+*.env
+
+# Editor
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Docker
+*.dockerfile
+docker-compose.override.yml
+
+# Temporary
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Portal specific
+portal_backend/temp_downloads/
+portal_frontend/node_modules/
